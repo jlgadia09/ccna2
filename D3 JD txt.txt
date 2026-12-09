@@ -1,0 +1,65 @@
+001a.0704.7f64
+
+
+
+@EDGE21
+
+conf t 
+int gig 0
+no shut
+ip add 10.100.69.116 255.255.255.252  |Network
+ip add 10.100.69.119 255.255.255.252  |Broadcast 
+
+
+
+### Find the network 
+
+1. 10.55.146.92/11 
+2. 172.16.156.24/20 
+3. 192.168.178.229/27 
+
+
+@CoreTAAS
+conf t
+ip routing 
+int fa0/9
+no sw
+no shut
+ip address 192.168.166.185 255.255.255.192
+end
+
+
+
+@CoreBABA
+conf t
+ip routing 
+int fa0/9
+no sw
+no shut
+ip address 192.168.166.195 255.255.255.192
+end
+
+
+
+
+
+### Find the network address
+
+1. 10.55.146.92/11    (2nd , 32i)
+   10.32.0.0/11        0,32,64,96  
+
+2. 172.16.156.24/20   (3rd , 16i)
+   172.16.144.0/20     0,16,32,48,64
+ 
+
+3. 192.168.178.229/27 (4th, 32i)
+   192.168.178.224/27  0,32,48,64
+  
+
+path selection rules
+1, longest prefix match
+
+
+
+
+
